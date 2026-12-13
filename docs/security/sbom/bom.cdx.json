@@ -1,0 +1,56 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "superpowers",
+      "version": "7.1.0",
+      "bom-ref": "root",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/chizhikovnikita/superpowers"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "ws",
+      "version": "8.23.0",
+      "bom-ref": "node_modules/ws",
+      "purl": "pkg:npm/ws@8.23.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c029265fc40c3ab2a380ef075b65b20db4d219eaa4a1cc600f34bd891efdac401ec6dcbaff6ab38a5c77020f13a9ff72928a778ab2ca95ed0cb559f9aa3567a1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "npm:hasInstallScript",
+          "value": "false"
+        },
+        {
+          "name": "npm:optional",
+          "value": "false"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "root",
+      "dependsOn": [
+        "node_modules/ws"
+      ]
+    },
+    {
+      "ref": "node_modules/ws",
+      "dependsOn": []
+    }
+  ]
+}

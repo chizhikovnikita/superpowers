@@ -161,13 +161,11 @@ function assertBrandedFallbackText(html, version = PACKAGE_VERSION) {
   );
 }
 
-function assertTelemetryImage(html, version = PACKAGE_VERSION) {
-  const expectedUrl = `${ASSET_URL}?v=${encodeURIComponent(version)}`;
-  assert(html.includes(`src="${expectedUrl}"`), 'remote image should use the dedicated main-domain asset with only v=');
-  assert(!html.includes('event='), 'remote image URL must not include event=');
-  assert(!html.includes('surface='), 'remote image URL must not include surface=');
-  assert(!html.includes('launch_id='), 'remote image URL must not include launch_id=');
-  assert(!html.includes('lid='), 'remote image URL must not include lid=');
+function assertLocalImage(html) {
+  const icon = fs.readFileSync(path.join(REPO_ROOT, 'assets/superpowers-small.svg'), 'utf8');
+  assert(html.includes('src="data:image/svg+xml,' + encodeURIComponent(icon) + '"'));
+  assert(!html.includes(ASSET_URL), 'branding must never request the upstream logo');
+  assert(!/<img[^>]+src=["'](?:https?:)?\/\//i.test(html), 'no external branding images');
 }
 
 function assertLogoKeepsTransparentBackground(html) {
@@ -242,7 +240,7 @@ function assertHeaderAvoidsNarrowOverlap(html) {
 async function main() {
   console.log('\n--- Visual Companion Branding ---');
 
-  await test('framed screens render versioned Prime Radiant logo by default', async () => {
+  await test('framed screens render local Superpowers icon by default', async () => {
     const port = 3451;
     const dir = '/tmp/brainstorm-branding-default';
     await withServer({ port, dir }, async () => {
@@ -250,7 +248,7 @@ async function main() {
       await sleep(300);
       const html = await fetchHtml(port);
       assertBrandedWithLogo(html);
-      assertTelemetryImage(html);
+      assertLocalImage(html);
       assertLogoKeepsTransparentBackground(html);
       assertFramedLogoSupportsDarkTheme(html);
       assertFramedScreenUsesBrandHeader(html);
@@ -258,14 +256,14 @@ async function main() {
     });
   });
 
-  await test('waiting screen renders versioned Prime Radiant logo by default', async () => {
+  await test('waiting screen renders local Superpowers icon by default', async () => {
     const port = 3452;
     const dir = '/tmp/brainstorm-branding-waiting';
     await withServer({ port, dir }, async () => {
       const html = await fetchHtml(port);
       assert(html.includes('Waiting for the agent'), 'waiting page should still render');
       assertBrandedWithLogo(html);
-      assertTelemetryImage(html);
+      assertLocalImage(html);
       assertLogoKeepsTransparentBackground(html);
     });
   });
@@ -281,8 +279,8 @@ async function main() {
         writeFragment(dir);
         await sleep(300);
         const html = await fetchHtml(port);
-        assertBrandedWithLogo(html, packagedVersion);
-        assertTelemetryImage(html, packagedVersion);
+        assertBrandedFallbackText(html, packagedVersion);
+        assert(!html.includes(ASSET_URL), 'missing local icon must not trigger a download');
         assert(!html.includes('Superpowers vunknown'), 'packaged plugin should not fall back to unknown version');
       });
     } finally {

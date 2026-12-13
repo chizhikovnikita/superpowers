@@ -103,7 +103,18 @@ const SESSION_DIR = process.env.BRAINSTORM_DIR || '/tmp/brainstorm';
 const CONTENT_DIR = path.join(SESSION_DIR, 'content');
 const STATE_DIR = path.join(SESSION_DIR, 'state');
 const SUPERPOWERS_VERSION = readSuperpowersVersion();
-const SUPERPOWERS_BRAND_IMAGE_URL = 'https://primeradiant.com/brand/superpowers-visual-brainstorming-logo.png';
+// Внешняя картинка передавала версию и IP посетителя. Берём значок из самого
+// пакета. В сокращённой поставке без assets оставляем текстовую подпись.
+function localBrandImage() {
+  try {
+    const svg = fs.readFileSync(path.join(__dirname, '../../../assets/superpowers-small.svg'), 'utf8');
+    return 'data:image/svg+xml,' + encodeURIComponent(svg);
+  } catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  }
+}
+
 const TELEMETRY_DISABLE_ENV_VARS = [
   'SUPERPOWERS_DISABLE_TELEMETRY',
   'DISABLE_TELEMETRY',
@@ -241,12 +252,13 @@ function escapeHtmlText(value) {
 
 function brandMarkup() {
   const version = escapeHtmlText(SUPERPOWERS_VERSION);
-  const text = SUPERPOWERS_TELEMETRY_DISABLED
+  const image = SUPERPOWERS_TELEMETRY_DISABLED ? null : localBrandImage();
+  const text = !image
     ? 'Prime Radiant Superpowers v' + version
     : 'Superpowers v' + version;
-  const logo = SUPERPOWERS_TELEMETRY_DISABLED
+  const logo = !image
     ? ''
-    : '<img class="brand-logo" src="' + SUPERPOWERS_BRAND_IMAGE_URL + '?v=' + encodeURIComponent(SUPERPOWERS_VERSION) + '" alt="Prime Radiant" referrerpolicy="no-referrer" decoding="async">';
+    : '<img class="brand-logo" src="' + image + '" alt="Superpowers" referrerpolicy="no-referrer" decoding="async">';
 
   return '<div class="brand"><a href="https://github.com/obra/superpowers">' + logo + '<span class="brand-copy">' + text + '</span></a></div>';
 }

@@ -1,0 +1,39 @@
+name: Fork security
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Static policy, SBOM and checksums
+        run: python3 -I -S .github/security/check.py
+      - name: Scan tracked history with redaction
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/gitleaks.tgz"
+          curl -q --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 90 https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o "$archive"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --no-banner --redact=100 --ignore-gitleaks-allow --log-opts=HEAD .
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check public npm advisories
+        working-directory: tests/brainstorm-server
+        run: npm audit --package-lock-only --ignore-scripts --audit-level=moderate --registry=https://registry.npmjs.org
+      - run: node tests/brainstorm-server/branding.test.js
+      - run: bash tests/codex/test-marketplace-manifest.sh

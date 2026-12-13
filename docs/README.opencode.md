@@ -1,5 +1,7 @@
 # Superpowers for OpenCode
 
+Replace `<reviewed-commit-sha>` with the full verified revision of this fork before use.
+
 Complete guide for using Superpowers with [OpenCode.ai](https://opencode.ai).
 
 ## Installation
@@ -12,7 +14,7 @@ Use the existing V1 plugin configuration:
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/obra/superpowers.git"]
+  "plugin": ["superpowers@git+https://github.com/chizhikovnikita/superpowers.git#<reviewed-commit-sha>"]
 }
 ```
 
@@ -22,7 +24,7 @@ Use the V2 plugin configuration:
 
 ```json
 {
-  "plugins": ["superpowers@git+https://github.com/obra/superpowers.git"]
+  "plugins": ["superpowers@git+https://github.com/chizhikovnikita/superpowers.git#<reviewed-commit-sha>"]
 }
 ```
 
@@ -101,19 +103,7 @@ skills. This behavior is unchanged by the migration.
 
 ## Updating
 
-OpenCode installs Superpowers through a git-backed package spec. Some OpenCode
-and Bun versions pin that resolved git dependency in a lockfile or cache, so a
-restart may not pick up the newest Superpowers commit. If updates do not appear,
-clear OpenCode's package cache or reinstall the plugin.
-
-To pin a specific version, add a tag or commit to the spec (same form for the
-V1 `plugin` key and the V2 `plugins` key):
-
-```json
-{
-  "plugin": ["superpowers@git+https://github.com/obra/superpowers.git#v7.1.0"]
-}
-```
+Review a new commit of this fork before changing the full SHA in the configured package spec. Confirm the resolved source and revision after reinstalling.
 
 On V2, pin `v6.4.1` or later; `v6.3.0` and earlier releases load only on V1.
 
@@ -202,7 +192,7 @@ the plugin, try installing with system npm and pointing OpenCode at the local
 package:
 
 ```powershell
-npm install superpowers@git+https://github.com/obra/superpowers.git --prefix "$HOME\.config\opencode"
+npm install --ignore-scripts 'superpowers@git+https://github.com/chizhikovnikita/superpowers.git#<reviewed-commit-sha>' --prefix "$HOME\.config\opencode"
 ```
 
 Then use the absolute path of the installed package in `opencode.json` for your
@@ -238,7 +228,7 @@ package name, not a local directory.
 
 ## Getting Help
 
-- Report issues: https://github.com/obra/superpowers/issues
-- Main documentation: https://github.com/obra/superpowers
+- Report issues: https://github.com/chizhikovnikita/superpowers/issues
+- Main documentation: https://github.com/chizhikovnikita/superpowers
 - OpenCode V2 docs: https://opencode.ai/v2/docs/
 - OpenCode V1 docs: https://opencode.ai/docs/

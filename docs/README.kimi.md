@@ -4,29 +4,8 @@ Complete guide for using Superpowers with [Kimi Code](https://github.com/Moonsho
 
 ## Installation
 
-Superpowers is available in Kimi Code's plugin marketplace.
-
-Open the plugin manager:
-
-```text
-/plugins
-```
-
-Go to `Marketplace` > `Superpowers` and install it.
-
-You can also install from this repository:
-
-```text
-/plugins install https://github.com/obra/superpowers
-```
-
-For unreleased validation against `dev`, pin the branch explicitly:
-
-```text
-/plugins install https://github.com/obra/superpowers/tree/dev
-```
-
-Kimi Code applies plugin changes to new sessions. After installing, updating, enabling, disabling, or reloading a plugin, start a fresh session with `/new`.
+This fork has no verified Kimi Code release. The public marketplace points to the original project.
+Use the [reviewed client installation instructions](security/SECURE_INSTALLATION.md) for supported clients.
 
 ## How It Works
 
@@ -57,13 +36,7 @@ Skills describe actions instead of hard-coding one runtime's tool names. On Kimi
 
 ## Updating
 
-Use Kimi Code's plugin manager:
-
-```text
-/plugins
-```
-
-Select Superpowers and update it from there. Start a fresh session with `/new` after updating.
+Review a specific revision of the fork before updating. See the [maintenance guide](security/SECURE_MAINTENANCE.md).
 
 ## Troubleshooting
 
@@ -72,14 +45,6 @@ Select Superpowers and update it from there. Start a fresh session with `/new` a
 1. Run `/plugins info superpowers` and check diagnostics.
 2. Make sure the plugin is enabled.
 3. Start a fresh session with `/new` after install or update.
-
-### Direct GitHub install used an old release
-
-Kimi Code installs the latest GitHub release for a bare repository URL when one exists. To test unreleased changes before the next Superpowers release, install the branch explicitly:
-
-```text
-/plugins install https://github.com/obra/superpowers/tree/dev
-```
 
 ### Skills not triggering
 

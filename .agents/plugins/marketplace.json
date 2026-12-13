@@ -1,14 +1,14 @@
 {
-  "name": "superpowers-dev",
+  "name": "chizhikovnikita-superpowers",
   "interface": {
-    "displayName": "Superpowers Dev"
+    "displayName": "Superpowers — chizhikovnikita"
   },
   "plugins": [
     {
       "name": "superpowers",
       "source": {
-        "source": "url",
-        "url": "./"
+        "source": "local",
+        "path": "./"
       },
       "policy": {
         "installation": "AVAILABLE",
