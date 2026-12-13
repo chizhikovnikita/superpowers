@@ -1,6 +1,6 @@
 # Superpowers — отчёт о безопасности
 
-13 декабря 2026 года. Репозиторий [chizhikovnikita/superpowers](https://github.com/chizhikovnikita/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195), версия 7.1.0. Проверен `main` на `522986dabe61efd8bee711a6ffe30df679cf6195`. До правок дерево было чистым. [Оригинал obra/superpowers](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195) имел тот же SHA, расхождение истории 0/0. Исправления находятся в ветке `audit/hardening`. Исходная ветка main сохранена.
+13 декабря 2026 года. Репозиторий [chizhikovnikita/superpowers](https://github.com/chizhikovnikita/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195), версия 7.1.0. Проверен `main` на `522986dabe61efd8bee711a6ffe30df679cf6195`. До правок дерево было чистым. [Оригинал obra/superpowers](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195) имел тот же SHA, расхождение истории 0/0. Исправления и отчёты включены в `main`. Временная ветка аудита удалена после слияния. Для получения проверенной ревизии с GitHub или из архива см. [инструкцию по установке](SECURE_INSTALLATION.md).
 
 **Решение о допуске** — только проверка в изоляции. Исходные файлы после исправлений привязаны к [SHA256SUMS](SHA256SUMS). Для рабочего компьютера остаётся обязательной проверка поведения в [тестовом профиле](SECURE_INSTALLATION.md).
 
