@@ -1,8 +1,19 @@
 # Superpowers — отчёт о безопасности
 
-13 декабря 2026 года. Репозиторий [chizhikovnikita/superpowers](https://github.com/chizhikovnikita/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195), версия 7.1.0. Проверен `main` на `522986dabe61efd8bee711a6ffe30df679cf6195`. До правок дерево было чистым. [Оригинал obra/superpowers](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195) имел тот же SHA, расхождение истории 0/0. Локальные изменения хранятся на `audit/hardening`. Удалённая ветка не менялась.
+13 декабря 2026 года. Репозиторий [chizhikovnikita/superpowers](https://github.com/chizhikovnikita/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195), версия 7.1.0. Проверен `main` на `522986dabe61efd8bee711a6ffe30df679cf6195`. До правок дерево было чистым. [Оригинал obra/superpowers](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195) имел тот же SHA, расхождение истории 0/0. Исправления находятся в ветке `audit/hardening`. Исходная ветка main сохранена.
 
 **Решение о допуске** — только проверка в изоляции. Исходные файлы после исправлений привязаны к [SHA256SUMS](SHA256SUMS). Для рабочего компьютера остаётся обязательной проверка поведения в [тестовом профиле](SECURE_INSTALLATION.md).
+
+## Проверенная ревизия
+
+Исправления и первоначальные отчёты зафиксированы в [`5abe4baeda33f2b21b8255a16292578bd0b7db26`](https://github.com/chizhikovnikita/superpowers/commit/5abe4baeda33f2b21b8255a16292578bd0b7db26). В [сводном отчёте](ORCA_PLUGINS_SECURITY_AUDIT.md) приведены результаты всех шести форков. Для проверки конкретной ревизии используйте [инструкцию по установке](SECURE_INSTALLATION.md).
+
+Историю проверили Gitleaks с учётом разобранных совпадений. Копию восстановили из Git-bundle и проверили через `git fsck`. Контрольные суммы совпали для всех файлов поставки (242). Скрипт контроля отклонил все синтетические подмены (6 из 6). Значения ниже относятся к указанному коммиту. При изменении README меняется и список сумм.
+
+| Документ на проверенной ревизии | SHA-256 |
+|---|---|
+| [SHA256SUMS](https://github.com/chizhikovnikita/superpowers/blob/5abe4baeda33f2b21b8255a16292578bd0b7db26/docs/security/SHA256SUMS) | `48508bb0eb2ff0fd123cc9ea04e59be158c7e0381f02f939783842b4fc0ed588` |
+| [CycloneDX](https://github.com/chizhikovnikita/superpowers/blob/5abe4baeda33f2b21b8255a16292578bd0b7db26/docs/security/sbom/bom.cdx.json) | `3fdcada75d6ef50893bddd63c0fb74817f145ab574de22e8ae94937231f7b62e` |
 
 ## Область и метод
 

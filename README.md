@@ -1,4 +1,5 @@
 > **Fork** [chizhikovnikita/superpowers](https://github.com/chizhikovnikita/superpowers), derived from [obra/superpowers](https://github.com/obra/superpowers). For a reviewed revision, follow the [installation and verification guide](docs/security/SECURE_INSTALLATION.md). The default branch can change.
+> [Security audit and remaining risks](docs/security/ORCA_PLUGINS_SECURITY_AUDIT.md) · [SBOM](docs/security/sbom/bom.cdx.json)
 
 # Superpowers
 
